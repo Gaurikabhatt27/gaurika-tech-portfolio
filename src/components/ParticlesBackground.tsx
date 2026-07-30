@@ -2,22 +2,22 @@
 
 import Particles from "@tsparticles/react"
 
-export default function ParticlesBg(){
+export default function ParticlesBg() {
 
-return(
+    return (
 
-<Particles
-options={{
-background:{color:"transparent"},
-particles:{
-number:{value:60},
-color:{value:"#8b5cf6"},
-links:{enable:true,color:"#6366f1"},
-move:{enable:true,speed:1},
-size:{value:3}
-}
-}}
-/>
+        <Particles
+            options={{
+                background: { color: "transparent" },
+                particles: {
+                    number: { value: 50 },
+                    color: { value: "#38bdf8" },
+                    links: { enable: true, color: "#1e40af", opacity: 0.2 },
+                    move: { enable: true, speed: 0.8 },
+                    size: { value: 2 }
+                }
+            }}
+        />
 
-)
+    )
 }

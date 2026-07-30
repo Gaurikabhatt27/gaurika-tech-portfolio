@@ -1,89 +1,123 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    --font-heading: var(--font-space-grotesk), sans-serif;
+    --font-body: var(--font-inter), sans-serif;
+    --font-code: var(--font-jetbrains-mono), monospace;
+  }
+
   html {
     scroll-behavior: smooth;
+    font-family: var(--font-body);
   }
 
   body {
-    background-color: #030014;
-    color: #e2e8f0;
+    background-color: #050816;
+    color: #f8fafc;
+    font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    /* Deep space background */
-    background-image: radial-gradient(circle at 50% -20%, #2e026d 0%, #030014 60%);
+    /* Neural Nexus Deep Midnight Navy Background with Faint Tech Grid */
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.12) 0%, rgba(59, 130, 246, 0.08) 25%, transparent 60%),
+      radial-gradient(circle at 85% 50%, rgba(124, 58, 237, 0.07) 0%, transparent 40%),
+      radial-gradient(circle at 15% 85%, rgba(34, 211, 238, 0.06) 0%, transparent 40%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
     background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  code, pre {
+    font-family: var(--font-code);
   }
 }
 
 @layer utilities {
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .font-code {
+    font-family: var(--font-code);
+  }
+
+  /* Seamless Integrated Panel */
+  .nexus-panel {
+    background: rgba(7, 14, 32, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(34, 211, 238, 0.18);
+    box-shadow: 0 12px 40px rgba(3, 7, 18, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
   .glass-card {
-    background-color: rgba(255, 255, 255, 0.03);
+    background-color: rgba(9, 17, 36, 0.75);
     backdrop-filter: blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(34, 211, 238, 0.15);
+    box-shadow: 0 8px 32px rgba(3, 7, 18, 0.6);
   }
 
   .glass-nav {
-    background-color: rgba(3, 0, 20, 0.5);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: rgba(5, 8, 22, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(34, 211, 238, 0.15);
+    box-shadow: 0 4px 25px rgba(2, 6, 23, 0.7);
   }
 
-  .text-glow {
-    text-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+  .text-glow-blue {
+    text-shadow: 0 0 25px rgba(59, 130, 246, 0.6), 0 0 50px rgba(34, 211, 238, 0.3);
   }
 
-  .text-gradient {
-    background-image: linear-gradient(to right, #c084fc, #f472b6, #60a5fa);
+  .text-gradient-cyan {
+    background-image: linear-gradient(135deg, #22d3ee 0%, #3b82f6 50%, #60a5fa 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
-  /* 3D Utilities */
-  .perspective-1000 {
-    perspective: 1000px;
-  }
-
-  .preserve-3d {
-    transform-style: preserve-3d;
+  .text-gradient-violet {
+    background-image: linear-gradient(135deg, #38bdf8 0%, #60a5fa 50%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 }
 
-/* Ambient glowing orbs in background */
-.glow {
+/* Ambient glow nodes */
+.glow-cyan {
   position: absolute;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 60%);
-  filter: blur(100px);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.12) 0%, transparent 65%);
+  filter: blur(120px);
   z-index: -1;
   pointer-events: none;
-  border-radius: 50%;
 }
 
 .glow-blue {
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 60%);
-}
-
-#particles {
-  position: fixed;
-  z-index: -2;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, transparent 65%);
+  filter: blur(120px);
+  z-index: -1;
+  pointer-events: none;
 }
 
 @media (min-width: 768px) {
-
-  /* Hide the hardware cursor on desktop to prioritize the custom interactive cursor */
-  html,
-  body,
-  *,
-  a,
-  button {
+  html, body, *, a, button {
     cursor: none !important;
   }
 }

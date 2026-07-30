@@ -1,25 +1,25 @@
 import Hero from "../components/Hero";
+import StatsStrip from "../components/StatsStrip";
 import About from "../components/About";
 import Skills from "../components/Skills";
 import Projects from "../components/Projects";
-import Education from "../components/Education";
-import Experience from "../components/Experience";
+import Timeline from "../components/Timeline";
 import Certificates from "../components/Certificates";
 import Resume from "../components/Resume";
 import Contact from "../components/Contact";
 
 export default function Home() {
   return (
-    <div className="flex flex-col w-full">
+    <div className="relative flex flex-col w-full overflow-hidden">
       <section id="home"><Hero /></section>
-      <section id="about"><About /></section>
-      <section id="skills"><Skills /></section>
-      <section id="projects"><Projects /></section>
-      <section id="education"><Education /></section>
-      <section id="experience"><Experience /></section>
-      <section id="certificates"><Certificates /></section>
-      <section id="resume"><Resume /></section>
-      <section id="contact"><Contact /></section>
+      <StatsStrip />
+      <section id="about" className="py-12 md:py-20"><About /></section>
+      <section id="skills" className="py-12 md:py-20"><Skills /></section>
+      <section id="projects" className="py-12 md:py-20"><Projects /></section>
+      <section id="experience" className="py-12 md:py-20"><Timeline /></section>
+      <section id="certificates" className="py-12 md:py-20"><Certificates /></section>
+      <section id="resume" className="py-12 md:py-20"><Resume /></section>
+      <section id="contact" className="py-12 md:py-20"><Contact /></section>
     </div>
   );
 }

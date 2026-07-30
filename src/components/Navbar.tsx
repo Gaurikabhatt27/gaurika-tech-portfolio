@@ -1,138 +1,119 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import Image from "next/image";
 
 export default function Navbar() {
-  const links = [
-    { name: "Home", path: "#home" },
-    { name: "About", path: "#about" },
-    { name: "Skills", path: "#skills" },
-    { name: "Projects", path: "#projects" },
-    { name: "Education", path: "#education" },
-    { name: "Experience", path: "#experience" },
-    { name: "Certificates", path: "#certificates" },
-    { name: "Resume", path: "#resume" },
-    { name: "Contact", path: "#contact" }
-  ];
   const [scrolled, setScrolled] = useState(false);
-  const [isProfileOpen, setIsProfileOpen] = useState(false);
-  const pathname = usePathname();
-  const profileRef = useRef<HTMLDivElement>(null);
+  const [activeSection, setActiveSection] = useState("home");
 
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
-        setIsProfileOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  const links = [
+    { name: "Home", href: "#home", id: "home" },
+    { name: "About", href: "#about", id: "about" },
+    { name: "Skills", href: "#skills", id: "skills" },
+    { name: "Projects", href: "#projects", id: "projects" },
+    { name: "Experience", href: "#experience", id: "experience" },
+    { name: "Achievements", href: "#certificates", id: "certificates" },
+    { name: "Contact", href: "#contact", id: "contact" }
+  ];
 
+  // Scroll detection & active section IntersectionObserver
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 30);
     };
+
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    links.forEach((link) => {
+      const section = document.getElementById(link.id);
+      if (section) observer.observe(section);
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      observer.disconnect();
+    };
   }, []);
 
   return (
-    <motion.nav
-      initial={{ y: -100, opacity: 0 }}
+    <motion.header
+      initial={{ y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      className={`fixed w-full top-0 z-50 flex justify-center py-6 transition-all duration-300 ${scrolled ? "py-4" : "py-6"
-        }`}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      className="fixed top-0 left-0 right-0 z-50 pt-4 px-4 sm:px-6 pointer-events-none"
     >
-      <div className={`flex items-center justify-between px-6 lg:px-8 py-3 rounded-full transition-all duration-300 ${scrolled ? "glass-nav shadow-lg w-[95%] max-w-7xl" : "w-[98%] max-w-7xl bg-transparent"
-        }`}>
+      <div className={`max-w-6xl mx-auto rounded-full transition-all duration-500 pointer-events-auto ${scrolled
+          ? "bg-[#030712]/85 backdrop-blur-2xl border border-cyan-500/30 px-5 py-2.5 shadow-[0_20px_50px_rgba(2,6,23,0.85)]"
+          : "bg-[#04091a]/70 backdrop-blur-xl border border-cyan-500/20 px-6 py-3 shadow-[0_10px_30px_rgba(2,6,23,0.5)]"
+        } flex items-center justify-between`}>
 
-        <div className="flex items-center gap-2 shrink-0 mr-8 lg:mr-auto" ref={profileRef}>
-          <div className="relative">
-            <button 
-              onClick={() => setIsProfileOpen(!isProfileOpen)}
-              className="relative w-8 h-8 rounded-full shadow-[0_0_15px_rgba(168,85,247,0.5)] hover:scale-110 transition-transform overflow-hidden focus:outline-none focus:ring-2 focus:ring-purple-500/50 block"
-              aria-label="Toggle Profile Info"
-            >
-              <Image src="/profile.png" alt="Profile" fill className="object-cover" />
-            </button>
-
-            <AnimatePresence>
-              {isProfileOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                  transition={{ duration: 0.2 }}
-                  className="absolute top-12 left-0 w-72 glass-nav rounded-2xl p-6 shadow-2xl border border-white/10 z-[100]"
-                >
-                  <div className="flex flex-col items-center mb-4">
-                    <div className="relative w-24 h-24 rounded-full overflow-hidden shadow-[0_0_20px_rgba(168,85,247,0.3)] border-2 border-purple-500/30 mb-3">
-                      <Image src="/profile.png" alt="Gaurika Bhatt Profile" fill className="object-cover" />
-                    </div>
-                    <h3 className="text-xl font-bold text-white tracking-wide">Gaurika Bhatt</h3>
-                    <p className="text-sm text-purple-400 font-medium mt-1">AI & Data Science Enthusiast</p>
-                  </div>
-                  
-                  <p className="text-sm text-slate-300 text-center mb-6 leading-relaxed">
-                    Passionate about building intelligent systems and solving real-world problems through machine learning.
-                  </p>
-
-                  <div className="grid grid-cols-2 gap-3 pb-2 border-t border-white/10 pt-5">
-                    <div className="text-center bg-white/5 rounded-xl py-3 border border-white/5 transition-colors hover:bg-white/10">
-                      <div className="text-2xl font-bold text-white mb-1">4+</div>
-                      <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Technical Projects</div>
-                    </div>
-                    <div className="text-center bg-white/5 rounded-xl py-3 border border-white/5 transition-colors hover:bg-white/10">
-                      <div className="text-2xl font-bold text-white mb-1">6+</div>
-                      <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Professional Certifications</div>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+        {/* Brand Logo & Title */}
+        <Link href="#home" className="flex items-center gap-3 group">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 via-cyan-500 to-blue-400 flex items-center justify-center font-black text-white text-sm tracking-wider shadow-[0_0_20px_rgba(34,211,238,0.4)] group-hover:scale-105 transition-transform border border-cyan-300/30">
+            GB
           </div>
+          <div className="flex flex-col">
+            <span className="font-extrabold text-white text-sm tracking-tight leading-tight group-hover:text-cyan-300 transition-colors">
+              GAURIKA BHATT
+            </span>
+            <span className="text-[10px] font-mono font-medium text-cyan-400/90 tracking-wider uppercase">
+              Machine Learning Engineer
+            </span>
+          </div>
+        </Link>
 
-          <Link href="/" className="font-bold text-xl tracking-wide text-white hover:text-purple-400 transition-colors ml-1">
-            Gaurika<span className="text-gray-500">.dev</span>
-          </Link>
-        </div>
-
-        <div className="hidden lg:flex items-center gap-1 glass-card px-2 py-1.5 rounded-full">
+        {/* Center Floating Nav Links */}
+        <nav className="hidden lg:flex items-center gap-1 bg-[#060e24]/80 border border-cyan-500/20 px-3 py-1.5 rounded-full backdrop-blur-md">
           {links.map((link) => {
-            const isActive = pathname === link.path;
+            const isActive = activeSection === link.id;
             return (
-              <Link
+              <a
                 key={link.name}
-                href={link.path}
-                className="relative px-3 xl:px-4 py-1.5 text-[13px] xl:text-sm font-medium text-gray-300 hover:text-white transition-colors rounded-full whitespace-nowrap"
+                href={link.href}
+                className={`relative px-4 py-1.5 text-xs font-mono font-medium transition-colors duration-300 ${isActive ? "text-cyan-300 font-bold" : "text-slate-300 hover:text-white"
+                  }`}
               >
                 {isActive && (
                   <motion.div
-                    layoutId="nav-pill"
-                    className="absolute inset-0 bg-white/10 rounded-full"
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                    layoutId="activePill"
+                    className="absolute inset-0 bg-cyan-500/15 border border-cyan-400/40 rounded-full shadow-[0_0_15px_rgba(34,211,238,0.3)]"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
                 <span className="relative z-10">{link.name}</span>
-              </Link>
+              </a>
             );
           })}
+        </nav>
+
+        {/* Right CTA Button */}
+        <div className="flex items-center gap-3">
+          <a
+            href="#contact"
+            className="px-5 py-2 rounded-full bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-500 text-white font-bold text-xs tracking-wider uppercase shadow-[0_0_20px_rgba(34,211,238,0.35)] hover:shadow-[0_0_30px_rgba(34,211,238,0.6)] hover:scale-105 transition-all border border-cyan-300/30 flex items-center gap-1.5"
+          >
+            <span>Let&apos;s Connect</span>
+            <svg className="w-3.5 h-3.5 text-cyan-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
         </div>
 
-        {/* Mobile menu button (Simplified) */}
-        <button className="lg:hidden text-white p-2">
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-7 6h7" />
-          </svg>
-        </button>
-
       </div>
-    </motion.nav>
+    </motion.header>
   );
 }
+

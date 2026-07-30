@@ -51,18 +51,19 @@ export default function CustomCursor() {
         <>
             {/* Outer glowing ring that trails behind smoothly */}
             <motion.div
-                className="fixed top-0 left-0 w-8 h-8 rounded-full border border-purple-400 pointer-events-none z-[9999] mix-blend-screen hidden md:block"
+                className="fixed top-0 left-0 w-8 h-8 rounded-full border border-cyan-400/70 pointer-events-none z-[9999] mix-blend-screen hidden md:block shadow-[0_0_15px_rgba(56,189,248,0.3)]"
                 style={{
                     x: cursorXSpring,
                     y: cursorYSpring,
-                    scale: isHovering ? 1.5 : 1,
-                    backgroundColor: isHovering ? "rgba(168, 85, 247, 0.15)" : "transparent",
+                    scale: isHovering ? 1.6 : 1,
+                    backgroundColor: isHovering ? "rgba(56, 189, 248, 0.2)" : "transparent",
+                    borderColor: isHovering ? "rgba(34, 211, 238, 0.9)" : "rgba(56, 189, 248, 0.6)",
                 }}
                 transition={{ scale: { type: "spring", stiffness: 300, damping: 20 } }}
             />
             {/* Inner solid dot that snaps exactly to the pointer */}
             <motion.div
-                className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-purple-300 pointer-events-none z-[10000] hidden md:block"
+                className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-cyan-300 shadow-[0_0_8px_#38bdf8] pointer-events-none z-[10000] hidden md:block"
                 style={{
                     x: cursorX,
                     y: cursorY,

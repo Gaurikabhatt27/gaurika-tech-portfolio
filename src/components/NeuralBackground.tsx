@@ -37,28 +37,28 @@ export default function NeuralBackground() {
 
         particles: {
           number: {
-            value: 70
+            value: 65
           },
 
           color: {
-            value: ["#8b5cf6", "#3b82f6", "#06b6d4"]
+            value: ["#38bdf8", "#06b6d4", "#3b82f6", "#818cf8"]
           },
 
           links: {
             enable: true,
             distance: 150,
-            color: "#6366f1",
-            opacity: 0.4,
+            color: "#38bdf8",
+            opacity: 0.25,
             width: 1
           },
 
           move: {
             enable: true,
-            speed: 1
+            speed: 0.8
           },
 
           size: {
-            value: 3
+            value: { min: 1, max: 3 }
           }
         }
       }}
