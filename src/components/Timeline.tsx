@@ -10,7 +10,7 @@ const timelineEvents = [
     title: "B.Tech in Computer Science & Engineering",
     organization: "Lovely Professional University",
     location: "Punjab, India",
-    metric: "CGPA: 8.82 / 10",
+    metric: "CGPA: 8.86 / 10",
     details: [
       "Specializing in Artificial Intelligence, Machine Learning, and Data Science.",
       "Consistently maintaining an outstanding 8.82 Cumulative Grade Point Average.",

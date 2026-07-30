@@ -6,18 +6,45 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 
 export default function Contact() {
-  const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState<string>("");
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("loading");
+    setErrorMessage("");
 
-    setTimeout(() => {
-      setStatus("success");
-      const form = e.target as HTMLFormElement;
-      form.reset();
-      setTimeout(() => setStatus("idle"), 3000);
-    }, 1500);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const contentType = res.headers.get("content-type");
+      let data;
+      if (contentType && contentType.includes("application/json")) {
+        data = await res.json();
+      } else {
+        throw new Error(`Server returned status ${res.status} with non-JSON response.`);
+      }
+
+      if (res.ok && data.success) {
+        setStatus("success");
+        setFormData({ name: "", email: "", message: "" });
+        setTimeout(() => setStatus("idle"), 5000);
+      } else {
+        setStatus("error");
+        setErrorMessage(data.error || "Failed to transmit message. Please try again.");
+      }
+    } catch (err: unknown) {
+      setStatus("error");
+      const msg = err instanceof Error ? err.message : "Network error. Please check your connection and try again.";
+      setErrorMessage(msg);
+    }
   };
 
   const socials = [
@@ -128,6 +155,8 @@ export default function Contact() {
                   type="text"
                   id="name"
                   required
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className="bg-[#071128] border border-cyan-500/20 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-cyan-400 transition-all"
                   placeholder="John Doe"
                 />
@@ -139,6 +168,8 @@ export default function Contact() {
                   type="email"
                   id="email"
                   required
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   className="bg-[#071128] border border-cyan-500/20 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-cyan-400 transition-all"
                   placeholder="john@example.com"
                 />
@@ -150,17 +181,28 @@ export default function Contact() {
                   id="message"
                   rows={3}
                   required
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className="bg-[#071128] border border-cyan-500/20 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-cyan-400 transition-all resize-none"
                   placeholder="How can we collaborate on AI projects?"
                 ></textarea>
               </div>
+
+              {status === "error" && (
+                <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs font-mono flex items-center gap-2">
+                  <svg className="w-4 h-4 shrink-0 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>{errorMessage}</span>
+                </div>
+              )}
 
               <button
                 type="submit"
                 disabled={status === "loading" || status === "success"}
                 className="mt-2 w-full py-4 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-500 text-white font-bold text-xs tracking-wider uppercase shadow-[0_0_25px_rgba(34,211,238,0.4)] hover:shadow-[0_0_35px_rgba(34,211,238,0.7)] hover:scale-[1.02] transition-all disabled:opacity-70 flex items-center justify-center gap-2"
               >
-                {status === "idle" && <span>Transmit Message →</span>}
+                {(status === "idle" || status === "error") && <span>Transmit Message →</span>}
                 {status === "loading" && <span>Processing...</span>}
                 {status === "success" && <span>Message Transmitted Successfully! ✓</span>}
               </button>
