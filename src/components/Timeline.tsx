@@ -4,21 +4,6 @@ import { motion } from "framer-motion";
 
 const timelineEvents = [
   {
-    id: "greenfields-school",
-    category: "ACADEMIC FOUNDATION",
-    period: "APR 2020 — MAR 2023",
-    title: "Secondary & Senior Secondary Education",
-    organization: "Greenfields Public School",
-    location: "Delhi, India",
-    metric: "Class X: 92% • Class XII: 73%",
-    details: [
-      "Completed secondary and senior secondary education with a strong foundation in mathematics, science, and logical reasoning.",
-      "Developed an early interest in computing and problem-solving that led to pursuing Computer Science."
-    ],
-    accentColor: "border-sky-400 text-sky-300 bg-sky-500/10",
-    nodeGlow: "bg-sky-400 shadow-[0_0_15px_#38bdf8]"
-  },
-  {
     id: "lpu-degree",
     category: "COMPUTER SCIENCE",
     period: "AUG 2023 — PRESENT",
