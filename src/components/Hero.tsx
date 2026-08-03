@@ -5,7 +5,7 @@ import IsometricDataPipeline from "./IsometricDataPipeline";
 
 export default function Hero() {
   return (
-    <section id="home" className="relative min-h-[85vh] pt-32 pb-16 px-6 max-w-7xl mx-auto flex flex-col justify-center overflow-hidden">
+    <div className="relative min-h-[85vh] pt-32 pb-16 px-6 max-w-7xl mx-auto flex flex-col justify-center overflow-hidden">
 
       {/* Integrated 3D Isometric AI Processing Engine (Occupies ~60% of Hero, overflows container seamlessly) */}
       <IsometricDataPipeline />
@@ -72,7 +72,7 @@ export default function Hero() {
 
       </div>
 
-    </section>
+    </div>
   );
 }
 

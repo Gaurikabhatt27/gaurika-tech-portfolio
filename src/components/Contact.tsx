@@ -16,29 +16,31 @@ export default function Contact() {
     setErrorMessage("");
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Accept: "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          access_key: "7522b9b5-44d9-4851-816c-a333e8417d24",
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          subject: `New Portfolio Contact Message from ${formData.name}`,
+          from_name: "Gaurika Portfolio Contact Form",
+        }),
       });
 
-      const contentType = res.headers.get("content-type");
-      let data;
-      if (contentType && contentType.includes("application/json")) {
-        data = await res.json();
-      } else {
-        throw new Error(`Server returned status ${res.status} with non-JSON response.`);
-      }
+      const data = await res.json();
 
-      if (res.ok && data.success) {
+      if (data.success) {
         setStatus("success");
         setFormData({ name: "", email: "", message: "" });
         setTimeout(() => setStatus("idle"), 5000);
       } else {
         setStatus("error");
-        setErrorMessage(data.error || "Failed to transmit message. Please try again.");
+        setErrorMessage(data.message || "Failed to send message. Please try again.");
       }
     } catch (err: unknown) {
       setStatus("error");
@@ -77,10 +79,10 @@ export default function Contact() {
     },
     {
       name: "LeetCode",
-      href: "https://leetcode.com/",
+      href: "https://leetcode.com/u/gaurika_bhatt2702/",
       icon: (
         <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226a1.374 1.374 0 0 0-.416.944c0 .351.135.688.375.938l4.47 4.47a1.374 1.374 0 0 0 1.943 0 1.374 1.374 0 0 0 0-1.943L9.61 6.759l4.834-4.834a1.374 1.374 0 0 0-.961-1.925z" />
+          <path d="M16.102 17.93l-2.697 2.607c-.466.467-1.111.662-1.823.662s-1.357-.195-1.824-.662l-4.332-4.363c-.467-.467-.702-1.15-.702-1.863 0-.713.235-1.357.702-1.824l4.319-4.38c.467-.467 1.125-.645 1.837-.645s1.357.195 1.823.662l2.697 2.606c.514.515 1.365.497 1.9-.038.535-.536.553-1.387.039-1.901l-2.609-2.636a5.055 5.055 0 0 0-2.445-1.337l2.467-2.503c.516-.514.498-1.366-.037-1.901-.535-.535-1.387-.552-1.902-.038l-10.1 10.101c-.981.982-1.494 2.337-1.494 3.835 0 1.498.513 2.853 1.494 3.835l4.332 4.363c.982.982 2.338 1.495 3.836 1.495 1.497 0 2.853-.513 3.835-1.495l2.609-2.636c.514-.515.496-1.366-.039-1.901-.535-.535-1.386-.552-1.901-.038zM20.811 13.01H10.666c-.726 0-1.314.588-1.314 1.314 0 .726.588 1.314 1.314 1.314h10.145c.726 0 1.314-.588 1.314-1.314 0-.726-.588-1.314-1.314-1.314z" />
         </svg>
       )
     }
@@ -126,7 +128,7 @@ export default function Contact() {
             </h2>
 
             <p className="mt-6 text-slate-300 text-base sm:text-lg leading-relaxed font-light max-w-xl">
-              Available for Machine Learning Engineering internships, AI research collaborations, and full-stack software development opportunities. Let&apos;s architect something extraordinary.
+              Available for Machine Learning Engineering internships, AI research collaborations, and full-stack software development opportunities.
             </p>
 
             {/* Premium Circular Glowing Social Link Icons */}
@@ -202,9 +204,9 @@ export default function Contact() {
                 disabled={status === "loading" || status === "success"}
                 className="mt-2 w-full py-4 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-500 text-white font-bold text-xs tracking-wider uppercase shadow-[0_0_25px_rgba(34,211,238,0.4)] hover:shadow-[0_0_35px_rgba(34,211,238,0.7)] hover:scale-[1.02] transition-all disabled:opacity-70 flex items-center justify-center gap-2"
               >
-                {(status === "idle" || status === "error") && <span>Transmit Message →</span>}
+                {(status === "idle" || status === "error") && <span>Send Message →</span>}
                 {status === "loading" && <span>Processing...</span>}
-                {status === "success" && <span>Message Transmitted Successfully! ✓</span>}
+                {status === "success" && <span>Message Sent Successfully! ✓</span>}
               </button>
             </form>
           </div>

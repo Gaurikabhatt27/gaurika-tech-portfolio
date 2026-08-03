@@ -20,6 +20,8 @@ const jetbrainsMono = JetBrains_Mono({
 import CustomCursor from "../components/CustomCursor";
 import Navbar from "../components/Navbar";
 import StaticAiBackground from "../components/StaticAiBackground";
+import ScrollToTop from "../components/ScrollToTop";
+import ScrollProgress from "../components/ScrollProgress";
 
 export const metadata: Metadata = {
   title: "Gaurika Bhatt | AI & Data Science Portfolio",
@@ -36,12 +38,14 @@ export default function RootLayout({
       <body
         className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
       >
+        <ScrollProgress />
         <StaticAiBackground />
         <CustomCursor />
         <Navbar />
         <main className="relative min-h-screen">
           {children}
         </main>
+        <ScrollToTop />
       </body>
     </html>
   );

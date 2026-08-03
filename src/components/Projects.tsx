@@ -138,7 +138,7 @@ function getButtonStyles(type: ProjectButton["type"]) {
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative px-6 max-w-7xl mx-auto flex flex-col gap-8">
+    <div className="relative px-6 max-w-7xl mx-auto flex flex-col gap-8">
       {/* Dominant Section Header */}
       <div className="flex flex-col items-start">
         <span className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest mb-2">
@@ -261,7 +261,7 @@ export default function Projects() {
           );
         })}
       </div>
-    </section>
+    </div>
   );
 }
 
