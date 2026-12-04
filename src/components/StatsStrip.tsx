@@ -33,12 +33,12 @@ function CountUpNumber({ value, decimals = 0, suffix = "" }: { value: number; de
 export default function StatsStrip() {
   const performanceMetrics = [
     { id: "leetcode", target: 175, suffix: "+", decimals: 0, label: "LeetCode Solved", detail: "Data Structures & Algorithms" },
-    { id: "projects", target: 4, suffix: "+", decimals: 0, label: "AI & Data Projects", detail: "NLP • Predictive Analytics" },
-    { id: "certificates", target: 10, suffix: "+", decimals: 0, label: "Certificates", detail: "Continuous Learning" },
+    { id: "projects", target: 7, suffix: "", decimals: 0, label: "Featured Projects", detail: "AI • ML • Big Data • Analytics" },
+    { id: "certificates", target: 5, suffix: "+", decimals: 0, label: "Certificates", detail: "Continuous Learning" },
     { id: "cgpa", target: 8.86, suffix: "", decimals: 2, label: "Academic CGPA", detail: "Computer Science" }
   ];
 
-  const domains = ["NLP", "Machine Learning", "Generative AI", "Problem Solving", "Data Science"];
+  const domains = ["Data Science", "Machine Learning", "Generative AI", "Big Data", "Data Analytics"];
 
   return (
     <section className="py-8 px-6 max-w-7xl mx-auto">

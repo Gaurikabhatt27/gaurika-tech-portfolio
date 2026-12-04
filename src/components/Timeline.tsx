@@ -5,64 +5,75 @@ import { motion } from "framer-motion";
 const timelineEvents = [
   {
     id: "lpu-degree",
-    category: "COMPUTER SCIENCE",
+    category: "ACADEMIC FOUNDATION",
     period: "AUG 2023 — PRESENT",
     title: "B.Tech in Computer Science & Engineering",
     organization: "Lovely Professional University",
     location: "Punjab, India",
     metric: "CGPA: 8.86 / 10",
     details: [
-      "Pursuing Computer Science & Engineering with a growing focus on Artificial Intelligence, Machine Learning, and Data Science.",
-      "Built strong foundations in Data Structures & Algorithms, DBMS, Computer Networks, Operating Systems, and Software Engineering.",
-      "Applying core concepts through programming practice and hands-on software and AI projects."
+      "Final-year Computer Science & Engineering undergraduate focusing on Data Science, Machine Learning, and Artificial Intelligence.",
+      "Built core foundations in Data Structures & Algorithms, DBMS, Operating Systems, and Computer Networks."
     ],
     accentColor: "border-cyan-400 text-cyan-300 bg-cyan-500/10",
     nodeGlow: "bg-cyan-400 shadow-[0_0_15px_#22d3ee]"
   },
   {
-    id: "cse-pathshala",
-    category: "TECHNICAL TRAINING",
-    period: "JUN 2025 — JUL 2025",
-    title: "Advanced Python for ML & AI",
-    organization: "CSE Pathshala",
-    location: "Technical Training",
-    metric: "Python • ML • Data Analysis",
+    id: "python-ml-foundations",
+    category: "PROGRAMMING & ML",
+    period: "MAR 2024 — JUL 2025",
+    title: "Python, Data Analysis & Predictive Modeling",
+    organization: "Skill & Project Milestones",
+    location: "Python • Scikit-learn",
+    metric: "HackerRank 5-Star Python",
     details: [
-      "Strengthened Python programming for machine learning and data analysis workflows.",
-      "Worked with data preprocessing, exploratory data analysis, feature engineering, and Scikit-learn models.",
-      "Applied the learning to a Heart Disease Prediction project using Logistic Regression."
+      "Earned HackerRank Python Certified (5 Star) in March 2024 and strengthened algorithmic problem-solving.",
+      "Completed Advanced Python for ML & AI training and built the Heart Disease Prediction pipeline using EDA, feature engineering, and Logistic Regression."
     ],
     accentColor: "border-blue-400 text-blue-300 bg-blue-500/10",
     nodeGlow: "bg-blue-400 shadow-[0_0_15px_#3b82f6]"
   },
   {
-    id: "algouniversity",
-    category: "ALGORITHMIC DEVELOPMENT",
-    period: "NOV 2025",
-    title: "Graphs Programming Intensive",
-    organization: "AlgoUniversity",
-    location: "Algorithmic Learning Program",
-    metric: "17+ Graph Problems",
+    id: "recognition-sih-2025",
+    category: "ACADEMIC & HACKATHON MILESTONES",
+    period: "SEP 2025 — NOV 2025",
+    title: "Hackathon Selection & Dean's Recognition",
+    organization: "Lovely Professional University & SIH",
+    location: "Top 10% • SIH 2025",
+    metric: "Dean's Recognition (Nov 2025)",
     details: [
-      "Participated in an intensive learning program focused on graph algorithms and problem-solving.",
-      "Practiced BFS, DFS, shortest paths, minimum spanning trees, topological sorting, and related graph techniques.",
-      "Strengthened algorithmic thinking, implementation skills, and problem-solving efficiency."
+      "Achieved University-Level Selection in Smart India Hackathon 2025 (September 2025).",
+      "Awarded Dean's Recognition for Top 10 Percent of Students at University (November 2025) and completed AWS Machine Learning & AI Fundamentals."
+    ],
+    accentColor: "border-emerald-400 text-emerald-300 bg-emerald-500/10",
+    nodeGlow: "bg-emerald-400 shadow-[0_0_15px_#34d399]"
+  },
+  {
+    id: "ai-bigdata-projects",
+    category: "APPLIED AI & BIG DATA",
+    period: "2025 — 2026",
+    title: "AI, Big Data & Analytics Project Suite",
+    organization: "Independent & Academic Projects",
+    location: "7 Completed Projects",
+    metric: "AI • ML • Spark • MongoDB",
+    details: [
+      "Built LYRA (AI desktop assistant with Groq & Cohere APIs), EchoChamber (AI-moderated debate platform), and FORTRESS (fraud detection & SHAP risk platform).",
+      "Engineered large-scale NYC MTA ridership prediction with Apache Spark & PySpark, India Socio-Demographic Insights, and a MongoDB Smart Course Recommendation System."
     ],
     accentColor: "border-indigo-400 text-indigo-300 bg-indigo-500/10",
     nodeGlow: "bg-indigo-400 shadow-[0_0_15px_#818cf8]"
   },
   {
-    id: "ai-project-development",
-    category: "APPLIED AI ENGINEERING",
-    period: "2025 — PRESENT",
-    title: "AI & Full-Stack Project Development",
-    organization: "Independent Projects",
-    location: "AI • ML • Full Stack",
-    metric: "4+ AI & Data Projects",
+    id: "genai-analytics-2026",
+    category: "CONTINUOUS LEARNING",
+    period: "MAR 2026 — NOV 2026",
+    title: "Generative AI & Industry Analytics Simulations",
+    organization: "Google, Anthropic, Deloitte, Tata & LinkedIn Learning",
+    location: "Certifications & Simulations",
+    metric: "2026 Learning Milestones",
     details: [
-      "Built Lyra, an AI-powered desktop voice assistant integrating speech recognition, Gemini AI, and automation workflows.",
-      "Developed a Heart Disease Prediction system using data preprocessing, feature engineering, Logistic Regression, and model evaluation.",
-      "Built EchoChamber, a full-stack debate platform combining AI moderation, real-time communication, and graph-based interaction analysis."
+      "Completed Google AI Fundamentals and Anthropic Academy's Claude 101 in March 2026.",
+      "Completed Deloitte Data Analytics and Tata GenAI-Powered Data Analytics Job Simulations (April 2026), followed by Generative AI: From Prompts to Partnership (November 2026)."
     ],
     accentColor: "border-cyan-300 text-cyan-200 bg-cyan-400/10",
     nodeGlow: "bg-cyan-300 shadow-[0_0_20px_#67e8f9]"
@@ -71,32 +82,27 @@ const timelineEvents = [
 
 export default function Timeline() {
   return (
-    <div
-      className="relative px-6 max-w-7xl mx-auto flex flex-col gap-12"
-    >
+    <div className="relative px-6 max-w-7xl mx-auto flex flex-col gap-12">
       {/* Header */}
       <div className="flex flex-col items-start">
         <span className="px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 font-mono text-[10px] font-bold uppercase tracking-widest mb-3">
-          04 // ENGINEERING JOURNEY
+          04 // JOURNEY
         </span>
 
         <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight">
-          Engineering{" "}
+          Academic &{" "}
           <span className="text-gradient-cyan">
-            Growth Timeline
+            Technical Journey
           </span>
         </h2>
 
         <p className="mt-3 text-slate-300 text-sm md:text-base font-light max-w-2xl">
-          A snapshot of my progression from academic foundations to applied
-          AI engineering through computer science, technical training,
-          algorithmic development, and hands-on projects.
+          Key milestones across my B.Tech in Computer Science & Engineering, applied AI and data engineering projects, and continuous learning.
         </p>
       </div>
 
       {/* Timeline */}
       <div className="relative mt-6">
-
         {/* Central Timeline Line */}
         <div className="absolute left-4 md:left-1/2 top-4 bottom-4 w-0.5 bg-gradient-to-b from-cyan-500 via-blue-500 to-indigo-500 transform -translate-x-1/2 opacity-30" />
 
@@ -114,33 +120,18 @@ export default function Timeline() {
                   duration: 0.6,
                   delay: idx * 0.1
                 }}
-                className={`relative flex flex-col md:flex-row items-center ${isEven ? "md:flex-row-reverse" : ""
-                  }`}
+                className={`relative flex flex-col md:flex-row items-center ${
+                  isEven ? "md:flex-row-reverse" : ""
+                }`}
               >
                 {/* Timeline Node */}
                 <div className="absolute left-4 md:left-1/2 top-7 transform -translate-x-1/2 z-20 flex items-center justify-center">
-                  <div
-                    className={`w-3.5 h-3.5 rounded-full ${event.nodeGlow}`}
-                  />
+                  <div className={`w-3.5 h-3.5 rounded-full ${event.nodeGlow}`} />
                 </div>
 
                 {/* Card */}
                 <div className="w-full md:w-1/2 pl-12 md:pl-0 md:px-8">
-                  <div
-                    className="
-                      group relative
-                      bg-[#060d24]/90
-                      border border-white/10
-                      rounded-3xl
-                      p-6 sm:p-8
-                      hover:border-white/20
-                      hover:-translate-y-1
-                      hover:shadow-xl
-                      hover:shadow-black/40
-                      transition-all duration-300
-                      backdrop-blur-xl
-                    "
-                  >
+                  <div className="group relative bg-[#060d24]/90 border border-white/10 rounded-3xl p-6 sm:p-8 hover:border-white/20 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40 transition-all duration-300 backdrop-blur-xl">
                     {/* Category + Period */}
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                       <span
@@ -162,10 +153,7 @@ export default function Timeline() {
                     {/* Organization */}
                     <div className="text-sm font-medium text-slate-300 mt-1 mb-4">
                       {event.organization}
-                      <span className="text-cyan-400/70">
-                        {" "}
-                        • {event.location}
-                      </span>
+                      <span className="text-cyan-400/70"> • {event.location}</span>
                     </div>
 
                     {/* Metric */}
@@ -176,10 +164,7 @@ export default function Timeline() {
                     {/* Details */}
                     <ul className="space-y-3 text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
                       {event.details.map((detail, dIdx) => (
-                        <li
-                          key={dIdx}
-                          className="flex items-start gap-2.5"
-                        >
+                        <li key={dIdx} className="flex items-start gap-2.5">
                           <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 shrink-0 opacity-80" />
                           <span>{detail}</span>
                         </li>

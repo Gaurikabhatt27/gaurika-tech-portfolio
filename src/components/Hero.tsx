@@ -28,7 +28,7 @@ export default function Hero() {
             <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
             <span className="text-xs font-mono font-bold text-white">Gaurika Bhatt</span>
             <span className="text-slate-500">•</span>
-            <span className="text-xs font-mono text-cyan-300">Machine Learning Engineer</span>
+            <span className="text-xs font-mono text-cyan-300">Data Science & AI/ML</span>
           </div>
 
           {/* Dominant Headline */}
@@ -43,7 +43,7 @@ export default function Hero() {
 
           {/* Concise Value Proposition */}
           <p className="mt-6 text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed font-light">
-            Computer Science undergraduate specializing in Machine Learning, Natural Language Processing, and intelligent software systems. I build AI-powered applications that combine data, automation, and scalable engineering to solve practical problems.
+            Final-year Computer Science undergraduate focused on Data Science, Machine Learning, and Artificial Intelligence. I transform raw data into meaningful insights and build practical AI-powered applications.
           </p>
 
           {/* Sleek Action CTAs */}
@@ -52,7 +52,7 @@ export default function Hero() {
               href="#projects"
               className="group px-7 py-3.5 rounded-full bg-cyan-400 text-slate-950 font-bold text-xs tracking-wider uppercase shadow-[0_0_25px_rgba(34,211,238,0.3)] hover:shadow-[0_0_35px_rgba(34,211,238,0.5)] hover:scale-105 transition-all flex items-center gap-2"
             >
-              <span>View AI Systems</span>
+              <span>View Projects</span>
               <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>

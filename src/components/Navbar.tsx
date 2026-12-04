@@ -15,7 +15,7 @@ export default function Navbar() {
     { name: "About", href: "#about", id: "about" },
     { name: "Skills", href: "#skills", id: "skills" },
     { name: "Projects", href: "#projects", id: "projects" },
-    { name: "Experience", href: "#experience", id: "experience" },
+    { name: "Journey", href: "#experience", id: "experience" },
     { name: "Achievements", href: "#certificates", id: "certificates" },
     { name: "Contact", href: "#contact", id: "contact" }
   ];
@@ -102,7 +102,7 @@ export default function Navbar() {
                 GAURIKA BHATT
               </span>
               <span className="text-[10px] font-mono font-medium text-cyan-400/90 tracking-wider uppercase text-left">
-                Machine Learning Engineer
+                AI & Data Science
               </span>
             </div>
 

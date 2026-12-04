@@ -128,7 +128,7 @@ export default function Contact() {
             </h2>
 
             <p className="mt-6 text-slate-300 text-base sm:text-lg leading-relaxed font-light max-w-xl">
-              Available for Machine Learning Engineering internships, AI research collaborations, and full-stack software development opportunities.
+              Open to internships and entry-level opportunities in Data Science, Data Analytics, Machine Learning, and AI application development.
             </p>
 
             {/* Premium Circular Glowing Social Link Icons */}
@@ -215,7 +215,7 @@ export default function Contact() {
 
         {/* Bottom Copyright & Footer Metadata Line */}
         <div className="pt-8 border-t border-cyan-500/15 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-slate-400 gap-3">
-          <span>© 2026 GAURIKA BHATT — AI & MACHINE LEARNING ENGINEER.</span>
+          <span>© 2026 GAURIKA BHATT — AI &amp; DATA SCIENCE PORTFOLIO.</span>
           <span className="text-cyan-400/80">SYSTEM DEPLOYMENT // ALL SYSTEMS NOMINAL</span>
         </div>
 
